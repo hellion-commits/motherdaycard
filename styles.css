@@ -1,0 +1,201 @@
+/* Mother's Day Card Styles */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #e6f7ff, #f0e6ff);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.card-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    padding: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffb3ba"/><circle cx="80" cy="30" r="1.5" fill="%23bae1ff"/><circle cx="50" cy="80" r="2.5" fill="%23baffc9"/><circle cx="10" cy="70" r="1" fill="%23ffffba"/></svg>') no-repeat center;
+    background-size: 100px 100px;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100px, -100px); }
+}
+
+.opening-message h1 {
+    color: #ff6b9d;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.07);
+    animation: fadeIn 1.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gift-section h2 {
+    color: #4a90e2;
+    font-size: 1.8em;
+    margin-bottom: 22px;
+}
+
+.gift-options {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.gift-btn {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    border: none;
+    border-radius: 18px;
+    padding: 16px 28px;
+    font-size: 1.15em;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 130px;
+}
+
+.gift-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #fdcb6e, #e17055);
+}
+
+.gift-btn:active {
+    transform: translateY(-2px);
+}
+
+.gift-icon {
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+
+.gift-text {
+    font-weight: 700;
+    color: #2d3436;
+}
+
+.gift-display {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.gift-display.show {
+    opacity: 1;
+}
+
+.bouquet {
+    position: relative;
+    width: 220px;
+    height: 220px;
+}
+
+.flower {
+    position: absolute;
+    font-size: 3em;
+    animation: bloom 2s ease-in-out;
+}
+
+.flower:nth-child(1) { top: 18%; left: 40%; animation-delay: 0s; }
+.flower:nth-child(2) { top: 30%; left: 62%; animation-delay: 0.3s; }
+.flower:nth-child(3) { top: 52%; left: 28%; animation-delay: 0.6s; }
+.flower:nth-child(4) { top: 35%; left: 72%; animation-delay: 0.9s; }
+.flower:nth-child(5) { top: 60%; left: 50%; animation-delay: 1.2s; }
+
+@keyframes bloom {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+    100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+.letter {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 420px;
+    font-style: italic;
+    font-size: 1.1em;
+    line-height: 1.7;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    animation: slideIn 0.7s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.closing-message p {
+    color: #ff6b9d;
+    font-size: 1.4em;
+    margin-top: 30px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 24px;
+    }
+    .opening-message h1 {
+        font-size: 2em;
+    }
+    .gift-section h2 {
+        font-size: 1.5em;
+    }
+    .gift-btn {
+        padding: 14px 20px;
+        font-size: 1em;
+        min-width: 110px;
+    }
+    .gift-display {
+        min-height: 180px;
+    }
+    .bouquet {
+        width: 160px;
+        height: 160px;
+    }
+    .flower {
+        font-size: 2.3em;
+    }
+}

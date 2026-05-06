@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mother's Day Card</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <div class="opening-message">
+                <h1>Happy Mother’s Day 💐</h1>
+            </div>
+            <div class="gift-section">
+                <h2>Choose a gift for Mom:</h2>
+                <div class="gift-options">
+                    <button class="gift-btn" id="flowers-btn">
+                        <span class="gift-icon">🌸</span>
+                        <span class="gift-text">Flowers</span>
+                    </button>
+                    <button class="gift-btn" id="letter-btn">
+                        <span class="gift-icon">💌</span>
+                        <span class="gift-text">Letter</span>
+                    </button>
+                </div>
+            </div>
+            <div class="gift-display" id="gift-display">
+                <!-- Gift content will be inserted here -->
+            </div>
+            <div class="closing-message">
+                <p>With love, always ❤️</p>
+            </div>
+        </div>
+    </div>
+    <audio id="bg-music" loop>
+        <source src="soft-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <script src="script.js"></script>
+</body>
+</html>
